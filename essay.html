@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-color-mode="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,29 +17,14 @@
   <meta name="twitter:description" content="A one-sentence summary of the essay.">
   <link rel="canonical" href="https://example.com/essay.html">
 
-  <!-- Set the theme before first paint: saved choice, else system preference -->
-  <script>
-    (function () {
-      var mode;
-      try { mode = localStorage.getItem("color-mode"); } catch (e) {}
-      if (mode !== "light" && mode !== "dark") {
-        mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.setAttribute("data-color-mode", mode);
-    })();
-  </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script src="theme.js" defer></script>
 </head>
 <body>
   <header class="site-header container">
     <a class="site-name" href="/">Alex Wood</a>
-    <input type="checkbox" id="theme-toggle" class="toggle-input sr-only" aria-label="Dark mode" autocomplete="off">
-    <label for="theme-toggle" class="toggle"></label>
   </header>
 
   <main class="container">

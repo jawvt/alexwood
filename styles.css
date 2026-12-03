@@ -1,16 +1,9 @@
-/* ---------- Theme ---------- */
+/* ---------- Variables ---------- */
 
-:root,
-[data-color-mode="light"] {
-  --bg: #F0EEE6;
-  --text: #1F1E1D;
-  color-scheme: light;
-}
-
-[data-color-mode="dark"] {
-  --bg: #1F1E1D;
+:root {
   --text: #F0EEE6;
-  color-scheme: dark;
+  --frame: 16px;
+  --frame-radius: 24px;
 }
 
 /* ---------- Base ---------- */
@@ -22,19 +15,39 @@
 }
 
 html {
-  background-color: var(--bg);
+  background-color: #FFFFFF;
   color: var(--text);
   font-family: "Newsreader", Georgia, serif;
   font-size: 20px;
   line-height: 32px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  transition: color 0.2s linear, background-color 0.2s linear;
+  /* Soft shadow keeps white text legible over the light parts of the image */
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
+/* The page is a rounded panel with small white margins around it.
+   It grows with the content, so text never scrolls out over the white. */
 body {
-  margin: 0;
+  position: relative;
+  z-index: 0;
+  margin: var(--frame);
+  min-height: calc(100dvh - 2 * var(--frame));
   overflow-wrap: break-word;
+  clip-path: inset(0 round var(--frame-radius));
+}
+
+/* Blurred background image with a soft tan wash. It overhangs the
+   panel and is clipped back in, so the blur has no faded edges. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: -90px;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(196, 168, 128, 0.3), rgba(196, 168, 128, 0.3)),
+    url("Background/background.webp") center / cover no-repeat;
+  filter: blur(30px);
 }
 
 p {
@@ -59,7 +72,7 @@ a:hover {
 .container {
   max-width: 620px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 .sr-only {
@@ -77,10 +90,6 @@ a:hover {
 /* ---------- Header ---------- */
 
 .site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
   padding-top: 48px;
   margin-bottom: 32px;
 }
@@ -92,38 +101,20 @@ a:hover {
   text-decoration: none;
 }
 
-/* ---------- Light/dark toggle ---------- */
+.site-title {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
 
-.toggle {
+/* Sits the icon on the name's baseline, level with its capitals */
+.social-link {
+  display: inline-flex;
   position: relative;
-  display: block;
-  flex: none;
-  width: 40px;
-  height: 20px;
-  border-radius: 32px;
-  border: 1px solid var(--text);
-  background-color: #FAF9F5;
-  cursor: pointer;
-  transition: border-color 0.2s linear;
-}
-
-.toggle::after {
-  content: "";
-  position: absolute;
   top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background-color: #1F1E1D;
-  transition: transform 0.2s linear;
 }
 
-.toggle-input:checked + .toggle::after {
-  transform: translateX(20px);
-}
-
-.toggle-input:focus-visible + .toggle {
+.social-link:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
@@ -207,19 +198,16 @@ sup {
   margin: 0 0 8px;
 }
 
-/* ---------- Motion & small screens ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  html,
-  .toggle,
-  .toggle::after {
-    transition: none;
-  }
-}
+/* ---------- Small screens ---------- */
 
 @media (max-width: 480px) {
   .site-header {
     padding-top: 28px;
     margin-bottom: 24px;
+  }
+
+  :root {
+    --frame: 10px;
+    --frame-radius: 18px;
   }
 }
