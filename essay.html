@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essay title — Alex Wood</title>
+  <meta name="description" content="A one-sentence summary of the essay.">
+
+  <!-- Open Graph / Twitter: replace the placeholders for each essay -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alex Wood">
+  <meta property="og:title" content="Essay title">
+  <meta property="og:description" content="A one-sentence summary of the essay.">
+  <meta property="og:url" content="https://example.com/essay.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Essay title">
+  <meta name="twitter:description" content="A one-sentence summary of the essay.">
+  <link rel="canonical" href="https://example.com/essay.html">
+
+  <!-- Set the theme before first paint: saved choice, else system preference -->
+  <script>
+    (function () {
+      var mode;
+      try { mode = localStorage.getItem("color-mode"); } catch (e) {}
+      if (mode !== "light" && mode !== "dark") {
+        mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-color-mode", mode);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header container">
+    <a class="site-name" href="/">Alex Wood</a>
+    <input type="checkbox" id="theme-toggle" class="toggle-input sr-only" aria-label="Dark mode" autocomplete="off">
+    <label for="theme-toggle" class="toggle"></label>
+  </header>
+
+  <main class="container">
+    <article>
+      <header class="essay-header">
+        <h1>Essay title</h1>
+        <p class="subtitle">An optional subtitle that adds one more line of context</p>
+        <p class="date"><time datetime="2026-12">December 2026</time></p>
+      </header>
+
+      <nav aria-labelledby="contents">
+        <h2 id="contents">Contents</h2>
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#the-argument">The argument</a></li>
+          <li><a href="#objections">Objections</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </nav>
+
+      <section id="introduction">
+        <h2>Introduction</h2>
+        <p>
+          This is the opening paragraph. Use it to say what the essay is about
+          and why a reader should care. <strong>State the central claim plainly,
+          in one sentence, near the top.</strong> Everything after this should
+          support, complicate or qualify that claim.
+        </p>
+        <p>
+          A second paragraph can give the background a reader needs before the
+          argument starts: what prompted the essay, what people usually assume,
+          and where you think that assumption goes wrong.<sup id="fnref:1"><a href="#fn:1" role="doc-noteref">1</a></sup>
+        </p>
+      </section>
+
+      <section id="the-argument">
+        <h2>The argument</h2>
+        <p>
+          Lay out the main reasoning here, one step per paragraph. Short
+          paragraphs read well at this column width. When a point matters most,
+          <strong>put the key sentence in bold</strong> so a skimming reader can
+          still follow the thread.
+        </p>
+        <p>An ordinary list works for parallel points:</p>
+        <ul>
+          <li>The first supporting point, stated briefly.</li>
+          <li>The second supporting point, with a little more detail where it helps.</li>
+          <li>The third supporting point.</li>
+        </ul>
+        <p>And a numbered list for steps or ranked items:</p>
+        <ol>
+          <li>First, do this.</li>
+          <li>Then do this, which depends on the first step.</li>
+          <li>Finally, check the result.<sup id="fnref:2"><a href="#fn:2" role="doc-noteref">2</a></sup></li>
+        </ol>
+      </section>
+
+      <section id="objections">
+        <h2>Objections</h2>
+        <p>
+          Take the strongest counter-argument seriously and answer it directly.
+          If it is partly right, say so, and say what changes as a result.
+        </p>
+        <p>
+          Placeholder text continues here. Replace it with a paragraph that
+          narrows the claim to the cases where it actually holds.<sup id="fnref:3"><a href="#fn:3" role="doc-noteref">3</a></sup>
+        </p>
+      </section>
+
+      <section id="conclusion">
+        <h2>Conclusion</h2>
+        <p>
+          End by restating the claim in light of everything above, and, if it
+          fits, what the reader might do or think about differently.
+        </p>
+      </section>
+
+      <section class="footnotes" role="doc-endnotes" aria-labelledby="notes">
+        <h2 id="notes" class="sr-only">Footnotes</h2>
+        <ol>
+          <li id="fn:1">
+            <p>A footnote for a source or an aside. <a href="#fnref:1" role="doc-backlink" aria-label="Back to reference 1">↩&#xFE0E;</a></p>
+          </li>
+          <li id="fn:2">
+            <p>A second footnote, perhaps with a <a href="#">link to a source</a>. <a href="#fnref:2" role="doc-backlink" aria-label="Back to reference 2">↩&#xFE0E;</a></p>
+          </li>
+          <li id="fn:3">
+            <p>A third footnote. <a href="#fnref:3" role="doc-backlink" aria-label="Back to reference 3">↩&#xFE0E;</a></p>
+          </li>
+        </ol>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

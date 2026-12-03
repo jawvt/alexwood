@@ -1,0 +1,225 @@
+/* ---------- Theme ---------- */
+
+:root,
+[data-color-mode="light"] {
+  --bg: #F0EEE6;
+  --text: #1F1E1D;
+  color-scheme: light;
+}
+
+[data-color-mode="dark"] {
+  --bg: #1F1E1D;
+  --text: #F0EEE6;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 20px;
+  line-height: 32px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  transition: color 0.2s linear, background-color 0.2s linear;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0 0 20px;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  opacity: 0.75;
+}
+
+.container {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 48px;
+  margin-bottom: 32px;
+}
+
+.site-name {
+  font-size: 28.8px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- Light/dark toggle ---------- */
+
+.toggle {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 20px;
+  border-radius: 32px;
+  border: 1px solid var(--text);
+  background-color: #FAF9F5;
+  cursor: pointer;
+  transition: border-color 0.2s linear;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #1F1E1D;
+  transition: transform 0.2s linear;
+}
+
+.toggle-input:checked + .toggle::after {
+  transform: translateX(20px);
+}
+
+.toggle-input:focus-visible + .toggle {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* ---------- Home ---------- */
+
+section {
+  margin-top: 26px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 16.8px;
+}
+
+ul {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+ul > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+ul > li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+main {
+  padding-bottom: 64px;
+}
+
+/* ---------- Essay ---------- */
+
+.essay-header {
+  margin-bottom: 26px;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  font-style: italic;
+  margin: 0;
+}
+
+.date {
+  margin: 0;
+}
+
+h2[id],
+section[id] {
+  scroll-margin-top: 20px;
+}
+
+ol {
+  margin: 0 0 20px;
+  padding-left: 28px;
+}
+
+sup {
+  line-height: 0;
+}
+
+.footnotes {
+  margin-top: 40px;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.footnotes p {
+  margin: 0 0 8px;
+}
+
+/* ---------- Motion & small screens ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .toggle,
+  .toggle::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding-top: 28px;
+    margin-bottom: 24px;
+  }
+}

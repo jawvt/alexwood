@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Wood</title>
+  <meta name="description" content="Alex Wood is a web developer at Oregon State University and a technical analyst at Timmons Group.">
+
+  <!-- Open Graph / Twitter: replace the URL placeholders before deploying -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alex Wood">
+  <meta property="og:title" content="Alex Wood">
+  <meta property="og:description" content="Alex Wood is a web developer at Oregon State University and a technical analyst at Timmons Group.">
+  <meta property="og:url" content="https://example.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Alex Wood">
+  <meta name="twitter:description" content="Alex Wood is a web developer at Oregon State University and a technical analyst at Timmons Group.">
+  <link rel="canonical" href="https://example.com/">
+
+  <!-- Set the theme before first paint: saved choice, else system preference -->
+  <script>
+    (function () {
+      var mode;
+      try { mode = localStorage.getItem("color-mode"); } catch (e) {}
+      if (mode !== "light" && mode !== "dark") {
+        mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-color-mode", mode);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header container">
+    <a class="site-name" href="/">Alex Wood</a>
+    <input type="checkbox" id="theme-toggle" class="toggle-input sr-only" aria-label="Dark mode" autocomplete="off">
+    <label for="theme-toggle" class="toggle"></label>
+  </header>
+
+  <main class="container">
+    <h1 class="sr-only">Alex Wood</h1>
+
+    <div class="intro">
+      <p>
+        Alex Wood is a web developer at Oregon State University and a technical
+        analyst at Timmons Group.
+      </p>
+      <p>
+        At Oregon State, Alex is building
+        <a href="https://artecology.org">Art Ecology</a>, a public web
+        application where people work together to find the real-world
+        locations of historic landscape paintings and pair each one with a
+        modern photograph of the same place.
+      </p>
+      <p>
+        At Timmons Group, the work is
+        verifying and documenting utility asset records for engineering and
+        asset-management systems. Before that, Alex was a technical support
+        intern at Esri.
+      </p>
+      <p>
+        Alex graduated from Virginia Tech in 2026 with a B.S. in
+        Environmental Data Science and a minor in Geographic Information
+        Systems.
+      </p>
+    </div>
+
+    <section aria-labelledby="resume">
+      <h2 id="resume">Resume</h2>
+      <ul>
+        <li><a href="James_Wood_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </section>
+
+    <!-- Uncomment and fill in a section when it has entries.
+
+    <section aria-labelledby="essays">
+      <h2 id="essays">Essays</h2>
+      <ul>
+        <li><a href="essay.html">Essay title</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="posts">
+      <h2 id="posts">Short posts</h2>
+      <ul>
+        <li><a href="#">Post title</a></li>
+      </ul>
+    </section>
+    -->
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <ul>
+        <li><a href="https://artecology.org">Art Ecology</a></li>
+      </ul>
+    </section>
+
+    <!--
+    <section aria-labelledby="elsewhere">
+      <h2 id="elsewhere">Writing elsewhere</h2>
+      <ul>
+        <li><a href="#">Article title</a> (Outlet, Year)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="talks">
+      <h2 id="talks">Talks &amp; interviews</h2>
+      <ul>
+        <li><a href="#">Talk title</a> (Outlet, Year)</li>
+      </ul>
+    </section>
+    -->
+  </main>
+</body>
+</html>
