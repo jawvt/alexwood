@@ -2,8 +2,6 @@
 
 :root {
   --text: #F0EEE6;
-  --frame: 16px;
-  --frame-radius: 24px;
 }
 
 /* ---------- Base ---------- */
@@ -15,39 +13,31 @@
 }
 
 html {
-  background-color: #FFFFFF;
+  background-color: #000000;
   color: var(--text);
   font-family: "Newsreader", Georgia, serif;
   font-size: 20px;
   line-height: 32px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Soft shadow keeps white text legible over the light parts of the image */
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
-/* The page is a rounded panel with small white margins around it.
-   It grows with the content, so text never scrolls out over the white. */
 body {
-  position: relative;
-  z-index: 0;
-  margin: var(--frame);
-  min-height: calc(100dvh - 2 * var(--frame));
+  margin: 0;
+  min-height: 100dvh;
   overflow-wrap: break-word;
-  clip-path: inset(0 round var(--frame-radius));
 }
 
-/* Blurred background image with a soft tan wash. It overhangs the
-   panel and is clipped back in, so the blur has no faded edges. */
-body::before {
-  content: "";
-  position: absolute;
-  inset: -90px;
-  z-index: -1;
-  background:
-    linear-gradient(rgba(196, 168, 128, 0.3), rgba(196, 168, 128, 0.3)),
-    url("Background/background.webp") center / cover no-repeat;
-  filter: blur(30px);
+/* Home page: fits the window without scrolling, content starting at the top. */
+.home {
+  overflow: hidden;
+}
+
+.home body {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 p {
@@ -70,9 +60,10 @@ a:hover {
 }
 
 .container {
+  width: 100%;
   max-width: 620px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: 24px;
 }
 
 .sr-only {
@@ -90,6 +81,10 @@ a:hover {
 /* ---------- Header ---------- */
 
 .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   padding-top: 48px;
   margin-bottom: 32px;
 }
@@ -119,7 +114,56 @@ a:hover {
   outline-offset: 3px;
 }
 
+.headshot {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+
 /* ---------- Home ---------- */
+
+/* Small chevron at the end of the bio's first paragraph that reveals the rest */
+.bio-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  vertical-align: -2px;
+}
+
+.bio-toggle[hidden] {
+  display: none;
+}
+
+.bio-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.bio-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.bio-toggle:hover {
+  opacity: 0.75;
+}
+
+.bio-toggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-toggle svg {
+    transition: none;
+  }
+}
 
 section {
   margin-top: 26px;
@@ -148,8 +192,14 @@ ul > li::before {
   left: 0;
 }
 
+/* Text a project's arrow reveals under its title */
+.project-more {
+  margin: 0;
+}
+
+/* With the last list's 20px margin, matches the header's top padding */
 main {
-  padding-bottom: 64px;
+  padding-bottom: 28px;
 }
 
 /* ---------- Essay ---------- */
@@ -206,8 +256,24 @@ sup {
     margin-bottom: 24px;
   }
 
-  :root {
-    --frame: 10px;
-    --frame-radius: 18px;
+  main {
+    padding-bottom: 8px;
+  }
+
+  .headshot {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Scroll after all when the home page is taller than the window
+   (about 1150px with both dropdowns open; raise this as content is added) */
+@media (max-width: 480px), (max-height: 1150px) {
+  .home {
+    overflow: auto;
+  }
+
+  .home body {
+    height: auto;
   }
 }
