@@ -248,6 +248,17 @@ sup {
   margin: 0 0 8px;
 }
 
+/* ---------- Post ---------- */
+
+.post section {
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.post-links {
+  margin-top: 40px;
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 480px) {
