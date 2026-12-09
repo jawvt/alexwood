@@ -34,40 +34,86 @@
         <p class="date"><time datetime="2026-12">December 2026</time></p>
       </header>
 
-      <section id="overview">
-        <h2>Overview</h2>
-        <!-- Write your overview here, one <p>…</p> per paragraph. -->
-      </section>
+      <p>
+        I chose this topic because I’m interested in where real estate, finance and spatial
+        analysis meet. I wanted to build something that showed my spatial reasoning while teaching
+        me how GIS is used in other fields. So I studied how exposed established data centers in
+        California are to wildfire, and what fires could cost them, both directly and through the
+        power shutoffs they cause. I looked at 64 data centers totaling an estimated 887 MW of IT
+        capacity within PG&amp;E’s service area. I found that almost no capacity sits within a fire hazard zone or
+        lost power in fire related shutoffs. Expected wildfire cost is about $65,000 out of $11.8B of
+        facilities, with 5 sites carrying 92% of that total.
+      </p>
 
-      <section id="what-i-did">
-        <h2>What I did</h2>
-        <!-- Write here. -->
-      </section>
+      <p>
+        Wildfire can hurt a data center in two ways. The direct way is fire, embers or smoke reaching
+        the physical site. The indirect way is the utility company cutting power during fire events so its lines
+        don’t start a fire. These are called Public Safety Power Shutoffs, and during one a data
+        center runs on its backup generators. Before the study, I expected that few data center sites would face
+        actual fires, but more would be affected by shutoffs. 
+      </p>
 
-      <section id="what-i-found">
-        <h2>What I found</h2>
-        <!-- Write here. -->
-      </section>
+      <p>
+        To put a dollar figure on each risk, I followed the structure of FEMA’s National Risk Index.
+        <strong>Fire damage per year is the chance a site burns in a year, times the value of the
+        site, times the share of that value lost in a fire.</strong> Shutoff cost per year is the
+        hours of shutoff per year, times the site’s megawatts, times the cost of each megawatt hour
+        on backup power. Some of those inputs can’t be observed directly, like how much of a
+        building a fire would destroy, so I gave each one a low, middle and high value and reported
+        the results as a range. All of the data is free and public: data center locations from
+        PNNL’s data center atlas, fire hazard zones and past fire perimeters from CAL FIRE, burn
+        probability from the U.S. Forest Service, and PG&amp;E’s own shutoff maps and reports.
+      </p>
 
-      <section id="what-i-learned">
-        <h2>What I learned</h2>
-        <!-- Write here. -->
-      </section>
+      <p>
+        None of the 64 sites sit in a High or Very High fire hazard zone. Only two, with 15 MW
+        between them, touch any hazard zone at all, and both touch the lowest class. None of them
+        lost power in PG&amp;E’s 21 mapped shutoffs from 2021 to 2026. The closest shutoff came within
+        3.2 km. Older PG&amp;E reports suggest that at most two sites may have lost power in October
+        2019. Shutoffs only add cost in the high case.
+      </p>
 
-      <!-- Footnotes: add <sup id="fnref:1"><a href="#fn:1" role="doc-noteref">1</a></sup> in the text,
-           then uncomment this block and add a matching item for each note.
-      <section class="footnotes" role="doc-endnotes" aria-labelledby="notes">
-        <h2 id="notes">Footnotes</h2>
-        <ol>
-          <li id="fn:1">
-            <p>Footnote text. <a href="#fnref:1" role="doc-backlink" aria-label="Back to reference 1">↩&#xFE0E;</a></p>
-          </li>
-        </ol>
-      </section>
-      -->
+      <p>
+        The cost that does exist sits at the edge of open land. Equinix carries about a third of the
+        total, almost all of it from its Great Oaks campus in south San Jose, 840 m from open
+        grassland. Digital West in San Luis Obispo is a small 2.5 MW site, but it is the most exposed
+        per dollar at $510 a year for every $1 million of value, 92 times the study average. It is the
+        only site in the wildland-urban interface, and it sits inside the perimeter of the 1985 Las
+        Pilitas fire. At the other end, Vantage, the largest operator in the study at 159 MW, has $0
+        of expected cost in every case. Its Santa Clara sites are about 10 km from any fire hazard
+        zone, on a city utility with no fire shutoffs in the record.
+      </p>
+
+      <p>
+        I checked the results two ways. Applying FEMA’s own loss rates to the same facilities gives
+        $43,900 a year against my $65,600, and both methods rank Digital West as the most exposed
+        site. I also checked five sites by hand on aerial photos. Two of them showed farm fields and
+        vacant lots inflating the burn probability around the site, which led me to change how I
+        measured it.
+      </p>
+
+      <p>
+        <strong>For a Northern California portfolio, wildfire is a site-by-site question, not a
+        portfolio-wide cost.</strong> Even the high case comes to 0.04% of facility value a year. The
+        risk worth watching is future change rather than history. Two sites lie within 1 km of the state’s
+        fire-threat map, where future shutoffs can start.
+      </p>
+
+      <p>
+        The study has limits. It covers Northern and Central California only, not Southern
+        California, where shutoffs happen more often. Capacity is estimated from building
+        footprints, and the costs are long-run yearly averages. A single fire at a single site could
+        cost far more than a year’s expected value.
+      </p>
+
+      <p>
+        I built this project with Claude through Claude Code. I set the question and made every
+        decision that affects the results; Claude wrote and ran the code and helped drafted the documents.
+      </p>
 
       <p class="post-links">
         <a href="https://github.com/jawvt/datacenter-wildfire-cost-risk">Repository</a>
+        · <a href="https://github.com/jawvt/datacenter-wildfire-cost-risk/blob/main/outputs/project_summary.pdf">Full results (PDF)</a>
         · <a href="#top">Back to top</a>
       </p>
     </article>
