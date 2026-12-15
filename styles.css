@@ -254,6 +254,51 @@ sup {
   margin-top: 40px;
 }
 
+.post h2 {
+  margin-top: 36px;
+}
+
+.post figure {
+  margin: 0 0 20px;
+}
+
+.post figure a:hover {
+  opacity: 1;
+}
+
+.post img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.post table {
+  border-collapse: collapse;
+  margin: 0 0 20px;
+}
+
+.post th,
+.post td {
+  padding: 4px 24px 4px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post thead th {
+  font-weight: 600;
+  border-bottom: 1px solid rgba(240, 238, 230, 0.4);
+}
+
+.post tbody th {
+  font-weight: 600;
+}
+
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 480px) {
@@ -273,8 +318,8 @@ sup {
 }
 
 /* Scroll after all when the home page is taller than the window
-   (about 1150px with both dropdowns open; raise this as content is added) */
-@media (max-width: 480px), (max-height: 1150px) {
+   (about 1215px with every dropdown open; raise this as content is added) */
+@media (max-width: 480px), (max-height: 1230px) {
   .home {
     overflow: auto;
   }
