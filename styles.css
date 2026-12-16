@@ -318,8 +318,8 @@ code {
 }
 
 /* Scroll after all when the home page is taller than the window
-   (about 1215px with every dropdown open; raise this as content is added) */
-@media (max-width: 480px), (max-height: 1230px) {
+   (about 1280px with every dropdown open; raise this as content is added) */
+@media (max-width: 480px), (max-height: 1295px) {
   .home {
     overflow: auto;
   }

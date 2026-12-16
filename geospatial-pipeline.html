@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>End to end geospatial data pipeline — Alex Wood</title>
+  <meta name="description" content="An end-to-end geospatial data pipeline that takes the live USGS earthquake feed for California all the way to a public dashboard, using open-source and free cloud tools.">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alex Wood">
+  <meta property="og:title" content="End to end geospatial data pipeline">
+  <meta property="og:description" content="An end-to-end geospatial data pipeline that takes the live USGS earthquake feed for California all the way to a public dashboard, using open-source and free cloud tools.">
+  <meta property="og:url" content="https://jawvt.github.io/alexwood/geospatial-pipeline.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="End to end geospatial data pipeline">
+  <meta name="twitter:description" content="An end-to-end geospatial data pipeline that takes the live USGS earthquake feed for California all the way to a public dashboard, using open-source and free cloud tools.">
+  <link rel="canonical" href="https://jawvt.github.io/alexwood/geospatial-pipeline.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-header container">
+    <a class="site-name" href="./">Alex Wood</a>
+  </header>
+
+  <main class="container">
+    <article class="post">
+      <header class="essay-header">
+        <h1>End to end geospatial data pipeline</h1>
+        <p class="date"><time datetime="2026-12">December 2026</time></p>
+      </header>
+
+      <p><a href="https://california-quakes.streamlit.app/">Live dashboard</a></p>
+
+      <p>
+        I wanted to design a basic, end-to-end geospatial data pipeline, using open-source and
+        free cloud tools, that takes data from a public API all the way to a polished dashboard.
+        As my use case, I chose the live USGS earthquake feed, keeping only earthquakes of
+        magnitude 2.5 or greater in California.
+      </p>
+
+      <p>Each component of the Quake buffer pipeline.</p>
+
+      <p>
+        <strong>The flow:</strong> USGS feed → GDAL → GeoPandas → data lake (Cloudflare R2) →
+        PostGIS (Neon) → Streamlit dashboard and QGIS / RustGIS
+      </p>
+
+      <p>GitHub Actions runs this whole flow every hour, at 17 minutes past (UTC).</p>
+
+      <h2>The pipeline, in order</h2>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Component</th><th scope="col">What it does</th><th scope="col">Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">USGS earthquake feed</th>
+            <td>Lists every magnitude 2.5+ quake worldwide from the past week, as points on a map.</td>
+            <td>It’s the official, free, live source of earthquake data.</td>
+          </tr>
+          <tr>
+            <th scope="row">California boundary (US Census)</th>
+            <td>An outline of California, including its coastal waters.</td>
+            <td>Decides which quakes are “in California” by where they are, not by how USGS words the place name.</td>
+          </tr>
+          <tr>
+            <th scope="row">GDAL (step 01)</th>
+            <td>Keeps only earthquakes inside California and converts their coordinates from degrees to meters.</td>
+            <td>Distances need to be in meters so “10 km” really means 10 km.</td>
+          </tr>
+          <tr>
+            <th scope="row">EPSG:3310</th>
+            <td>California’s coordinate system, measured in meters.</td>
+            <td>Lets distances and areas in California be measured accurately.</td>
+          </tr>
+          <tr>
+            <th scope="row">GeoParquet</th>
+            <td>The file format each step saves its result in.</td>
+            <td>Small, fast, and keeps the map shapes and their coordinate system together. Every tool here can read it.</td>
+          </tr>
+          <tr>
+            <th scope="row">GeoPandas (step 02)</th>
+            <td>Draws a 10 km circle around each quake and checks every circle is about 314 km².</td>
+            <td>This is the core result: the area around each quake. The check catches mistakes, like the wrong units.</td>
+          </tr>
+          <tr>
+            <th scope="row">Data lake on Cloudflare R2 (step 03a)</th>
+            <td>Uploads a copy of every run’s circles to cloud storage, in a folder for that date, and never changes them.</td>
+            <td>Keeps history: you can see what was known at any hour, or rebuild the database from it. R2’s free tier covers files this size, and it has no download fees.</td>
+          </tr>
+          <tr>
+            <th scope="row">PostGIS on Neon (step 03b)</th>
+            <td>A cloud database holding one row per quake, always up to date.</td>
+            <td>Maps and apps can query it quickly, from anywhere. Re-runs update quakes USGS has revised instead of adding duplicates. Neon pauses when idle, so it uses no computing time between runs.</td>
+          </tr>
+          <tr>
+            <th scope="row">QGIS / RustGIS</th>
+            <td>Show the circles on a map.</td>
+            <td>To see the result and check it looks right.</td>
+          </tr>
+          <tr>
+            <th scope="row">Streamlit dashboard (Streamlit Community Cloud)</th>
+            <td>A public web page with a map of the circles colored by magnitude, a table of the quakes, and filters. Times are shown in California time. It is hosted free by Streamlit and updates itself whenever a change is merged on GitHub.</td>
+            <td>Anyone can see the latest quakes from a link, without installing GIS software. It logs in to Neon as a read-only user, so even if its password leaked, nobody could change the data.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="post-links">
+        <a href="https://california-quakes.streamlit.app/">Live dashboard</a>
+        · <a href="https://github.com/jawvt/quake-pipeline">Repository</a>
+        · <a href="#top">Back to top</a>
+      </p>
+    </article>
+  </main>
+</body>
+</html>
