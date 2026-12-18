@@ -329,6 +329,25 @@ code {
     width: 72px;
     height: 72px;
   }
+
+  /* Each project title on one line: the type shrinks just enough for the
+     longest title (about 16.2em) to fit beside the bullet in the page's
+     24px side padding. Raise 16.6 if a longer title is added. */
+  #projects + ul > li {
+    font-size: min(20px, calc((100vw - 68px) / 16.6));
+    white-space: nowrap;
+  }
+
+  /* ...and its arrow on the line below */
+  ul > li:has(> .bio-toggle) {
+    grid-template-columns: 1fr;
+  }
+
+  /* The negative margin lines the chevron up with the title's first letter */
+  ul > li > .bio-toggle {
+    margin-top: 0;
+    margin-left: -6px;
+  }
 }
 
 /* Scroll after all when the home page is taller than the window
