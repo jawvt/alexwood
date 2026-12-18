@@ -192,8 +192,22 @@ ul > li::before {
   left: 0;
 }
 
+/* A project with an arrow: the arrow sits beside the title's first line,
+   even when the title wraps, so every arrow is on its title's row */
+ul > li:has(> .bio-toggle) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+
+ul > li > .bio-toggle {
+  justify-self: start;
+  margin-top: 6px;
+}
+
 /* Text a project's arrow reveals under its title */
 .project-more {
+  grid-column: 1 / -1;
   margin: 0;
 }
 
